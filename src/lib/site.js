@@ -71,25 +71,24 @@ export const PLANS = [
 
 // Real 5-star Google reviews for the gym. Reviewer profile photos are not
 // publicly retrievable, so avatars fall back to Google-style colored initials.
+// `featured` gets the large hero-quote treatment in the reviews section.
 export const REVIEWS = [
   {
     quote:
       'Gym instructor is very hands on. The promos are affordable even for students, and it is always open so you can still train even when you get out of the office late.',
     author: 'Lemhar Arellano',
     rating: 5,
-    when: '2 months ago',
+    featured: true,
   },
   {
     quote: 'Great place to work out. Affordable, and the staff is very kind and helpful.',
     author: 'DeMarcus McCloud',
     rating: 5,
-    when: '5 months ago',
   },
   {
     quote: 'Solid here frfr ngl.',
     author: 'John Cedrick Catacutan',
     rating: 5,
-    when: '1 month ago',
   },
 ]
 
