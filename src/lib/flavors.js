@@ -1,6 +1,7 @@
 // Smoothie flavors for the snack bar. Colors carried over from the original
-// design tokens. `garnish` picks a small flavor-hint drawn on the cup.
-// All ₱150, non-fat milk base.
+// design tokens. `garnish` picks a small flavor-hint drawn on the SVG cup;
+// `ingredients` and `accent` drive the grand showcase (theming + chips).
+// All P150, non-fat milk base.
 export const FLAVORS = [
   {
     id: 'strawberry-flex',
@@ -10,7 +11,9 @@ export const FLAVORS = [
     mid: '#E8547C',
     deep: '#B23256',
     straw: '#B23256',
+    accent: '#FF3D71',
     garnish: 'strawberry',
+    ingredients: ['Strawberry', 'Whey', 'Non-fat milk'],
   },
   {
     id: 'mango-vanilla-gains',
@@ -20,7 +23,9 @@ export const FLAVORS = [
     mid: '#F5B942',
     deep: '#D68F1F',
     straw: '#D68F1F',
+    accent: '#FFB020',
     garnish: 'mango',
+    ingredients: ['Mango', 'Vanilla', 'Non-fat milk'],
   },
   {
     id: 'chocolate-peanut-butter',
@@ -30,7 +35,9 @@ export const FLAVORS = [
     mid: '#8B5E3C',
     deep: '#5C3B22',
     straw: '#5C3B22',
+    accent: '#B87333',
     garnish: 'peanut',
+    ingredients: ['Cocoa', 'Peanut butter', 'Non-fat milk'],
   },
   {
     id: 'cafe-mocha-build',
@@ -40,7 +47,9 @@ export const FLAVORS = [
     mid: '#6F4E37',
     deep: '#432F20',
     straw: '#432F20',
+    accent: '#A9703F',
     garnish: 'bean',
+    ingredients: ['Espresso', 'Cocoa', 'Non-fat milk'],
   },
   {
     id: 'oatmeal-banana-power',
@@ -50,6 +59,8 @@ export const FLAVORS = [
     mid: '#E8D6A0',
     deep: '#C7AE6E',
     straw: '#C7AE6E',
+    accent: '#E0B355',
     garnish: 'banana',
+    ingredients: ['Rolled oats', 'Banana', 'Non-fat milk'],
   },
 ]
