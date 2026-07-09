@@ -1,9 +1,14 @@
-import { Check } from 'lucide-react'
+import { Check, UserRoundCheck, Salad, ArrowRight } from 'lucide-react'
 import Button from '../ui/Button'
 import Badge from '../ui/Badge'
 import StatDisplay from '../ui/StatDisplay'
 import Reveal, { StaggerGroup, StaggerItem } from '../ui/Reveal'
 import { PLANS, CONTACT } from '../../lib/site'
+
+const ADDONS = [
+  { icon: UserRoundCheck, title: 'Personal Coaching', body: 'One-on-one sessions built around your goals.' },
+  { icon: Salad, title: 'Custom Diet Plans', body: 'A meal plan that matches how you train.' },
+]
 
 // Membership sign-up happens over Facebook Messenger (no online payment), so
 // every plan CTA opens the gym's page — these are the "payment" buttons.
@@ -63,11 +68,48 @@ export default function Pricing() {
           ))}
         </StaggerGroup>
 
-        <Reveal preset="fade-up" className="mt-8 flex flex-wrap items-center justify-center gap-3 text-center">
-          <Badge tone="neutral">Also Offered</Badge>
-          <span className="text-body-md text-mid">
-            Personal coaching and custom diet plans. Ask at the front desk for details.
-          </span>
+        <Reveal preset="fade-up" className="mt-8">
+          <div
+            className="flex flex-col gap-6 rounded-lg border border-accent/40 p-6 md:flex-row md:items-center md:p-8"
+            style={{ background: 'linear-gradient(120deg, var(--accent-wash), var(--bg-elevated) 70%)' }}
+          >
+            <div className="md:max-w-[280px]">
+              <Badge tone="accent">Also Offered</Badge>
+              <h3 className="mt-3 font-head text-head-md uppercase tracking-head text-high">
+                More than a membership
+              </h3>
+              <p className="mt-1 text-body-sm text-mid">
+                Want faster results? Add these on top of any plan.
+              </p>
+            </div>
+
+            <div className="grid flex-1 gap-4 sm:grid-cols-2">
+              {ADDONS.map((a) => {
+                const Icon = a.icon
+                return (
+                  <div
+                    key={a.title}
+                    className="flex items-start gap-3 rounded-md border border-border-default bg-base/40 p-4"
+                  >
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-accent text-[var(--text-on-accent)]">
+                      <Icon size={20} />
+                    </span>
+                    <div>
+                      <div className="font-head text-head-sm uppercase tracking-head text-high">{a.title}</div>
+                      <p className="mt-0.5 text-body-sm leading-[var(--leading-body)] text-mid">{a.body}</p>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+
+            <div className="shrink-0">
+              <Button href={CONTACT.facebook} target="_blank" rel="noopener noreferrer">
+                Ask About Add-Ons
+                <ArrowRight size={16} />
+              </Button>
+            </div>
+          </div>
         </Reveal>
       </div>
     </section>
