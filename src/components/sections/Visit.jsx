@@ -4,7 +4,6 @@ import HoursTable from '../ui/HoursTable'
 import Reveal from '../ui/Reveal'
 import { CONTACT } from '../../lib/site'
 
-const today = () => new Date().toLocaleDateString('en-US', { weekday: 'long' })
 const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(CONTACT.mapsQuery)}&output=embed`
 const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.mapsQuery)}`
 
@@ -68,7 +67,7 @@ export default function Visit() {
 
         <Reveal preset="fade-up" delay={0.05} id="hours">
           <div className="mb-4 font-head text-head-md uppercase tracking-head">Weekly Hours</div>
-          <HoursTable highlightDay={today()} />
+          <HoursTable />
           <p className="mt-4 text-body-sm text-low">
             Holidays can shift these. When in doubt, send a quick message before heading over.
           </p>

@@ -4,6 +4,7 @@ import Button from '../ui/Button'
 import Badge from '../ui/Badge'
 import Photo from '../ui/Photo'
 import { goto } from '../../lib/scroll'
+import { getGymStatus } from '../../lib/hours'
 import heroImg from '../../assets/img/hero.jpg'
 
 // staggered entrance just for the hero — the page's one "big" reveal
@@ -14,6 +15,7 @@ const item = {
 }
 
 export default function Hero() {
+  const status = getGymStatus()
   return (
     <section id="top" className="relative flex min-h-[92vh] items-center overflow-hidden">
       <div className="absolute inset-0">
@@ -35,8 +37,8 @@ export default function Hero() {
       >
         <div className="max-w-[680px]">
           <motion.div variants={item} className="mb-5 flex items-center gap-3">
-            <Badge tone="open" dot pulse>
-              Open Now
+            <Badge tone={status.isOpen ? 'open' : 'closed'} dot pulse={status.isOpen}>
+              {status.isOpen ? 'Open Now' : 'Closed'}
             </Badge>
             <span className="eyebrow">Tiaong, Quezon</span>
           </motion.div>
