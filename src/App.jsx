@@ -3,7 +3,7 @@ import Hero from './components/sections/Hero'
 import WhyTrain from './components/sections/WhyTrain'
 import Coaching from './components/sections/Coaching'
 import Pricing from './components/sections/Pricing'
-import SnackBar from './components/sections/SnackBar'
+import SmoothieShowcase from './components/sections/SmoothieShowcase'
 import Testimonials from './components/sections/Testimonials'
 import Visit from './components/sections/Visit'
 import FinalCTA from './components/sections/FinalCTA'
@@ -18,7 +18,7 @@ export default function App() {
         <WhyTrain />
         <Coaching />
         <Pricing />
-        <SnackBar />
+        <SmoothieShowcase />
         <Testimonials />
         <Visit />
         <FinalCTA />
