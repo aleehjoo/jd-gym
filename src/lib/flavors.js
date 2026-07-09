@@ -1,0 +1,55 @@
+// Smoothie flavors for the snack bar. Colors carried over from the original
+// design tokens. `garnish` picks a small flavor-hint drawn on the cup.
+// All ₱150, non-fat milk base.
+export const FLAVORS = [
+  {
+    id: 'strawberry-flex',
+    name: 'Strawberry Flex',
+    note: 'Fresh strawberry',
+    top: '#F6A8BE',
+    mid: '#E8547C',
+    deep: '#B23256',
+    straw: '#B23256',
+    garnish: 'strawberry',
+  },
+  {
+    id: 'mango-vanilla-gains',
+    name: 'Mango-Vanilla Gains',
+    note: 'Ripe mango + vanilla',
+    top: '#FFE3A3',
+    mid: '#F5B942',
+    deep: '#D68F1F',
+    straw: '#D68F1F',
+    garnish: 'mango',
+  },
+  {
+    id: 'chocolate-peanut-butter',
+    name: 'Chocolate Peanut Butter',
+    note: 'Cocoa + peanut butter',
+    top: '#C99A6C',
+    mid: '#8B5E3C',
+    deep: '#5C3B22',
+    straw: '#5C3B22',
+    garnish: 'peanut',
+  },
+  {
+    id: 'cafe-mocha-build',
+    name: 'Cafe Mocha Build',
+    note: 'Espresso + cocoa',
+    top: '#B98B6C',
+    mid: '#6F4E37',
+    deep: '#432F20',
+    straw: '#432F20',
+    garnish: 'bean',
+  },
+  {
+    id: 'oatmeal-banana-power',
+    name: 'Oatmeal Banana Power',
+    note: 'Oats + banana',
+    top: '#F3E8C8',
+    mid: '#E8D6A0',
+    deep: '#C7AE6E',
+    straw: '#C7AE6E',
+    garnish: 'banana',
+  },
+]
