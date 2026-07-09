@@ -9,7 +9,7 @@ export default function Footer() {
     <footer className="border-t border-border-subtle bg-base">
       <div className="wrap flex flex-wrap justify-between gap-8 py-12">
         <div className="max-w-[320px]">
-          <img src={logo} alt="JD's Muscle Flex Gym" className="h-16 w-16 rounded-md object-cover" />
+          <img src={logo} alt="JD's Muscle Flex Gym" className="h-20 w-20 object-contain" />
           <div className="mt-3 font-display text-[24px]">
             <span className="text-accent">JD&apos;S</span> MUSCLE FLEX GYM
           </div>

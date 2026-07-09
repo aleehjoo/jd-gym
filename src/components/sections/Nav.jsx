@@ -14,7 +14,7 @@ function Wordmark() {
       aria-label="JD's Muscle Flex Gym — home"
       className="flex shrink-0 items-center gap-2.5 text-high"
     >
-      <img src={logo} alt="JD's Muscle Flex Gym" className="h-11 w-11 rounded-md object-cover" />
+      <img src={logo} alt="JD's Muscle Flex Gym" className="h-12 w-12 object-contain" />
       <span className="font-display text-[22px] leading-none tracking-[0.02em] min-[420px]:text-[26px]">
         <span className="text-accent">JD&apos;S</span> MUSCLE FLEX
       </span>
