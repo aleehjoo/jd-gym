@@ -1,5 +1,6 @@
 import { Facebook, Phone } from 'lucide-react'
 import { CONTACT } from '../../lib/site'
+import logo from '../../assets/img/logo.png'
 
 const year = new Date().getFullYear()
 
@@ -8,10 +9,11 @@ export default function Footer() {
     <footer className="border-t border-border-subtle bg-base">
       <div className="wrap flex flex-wrap justify-between gap-8 py-12">
         <div className="max-w-[320px]">
-          <div className="font-display text-[24px]">
+          <img src={logo} alt="JD's Muscle Flex Gym" className="h-16 w-16 rounded-md object-cover" />
+          <div className="mt-3 font-display text-[24px]">
             <span className="text-accent">JD&apos;S</span> MUSCLE FLEX GYM
           </div>
-          <p className="mt-3 text-body-sm text-low">{CONTACT.tagline}. Tiaong, Quezon.</p>
+          <p className="mt-2 text-body-sm text-low">{CONTACT.tagline}. Tiaong, Quezon.</p>
         </div>
 
         <div className="flex flex-wrap gap-12">

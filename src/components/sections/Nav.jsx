@@ -4,15 +4,18 @@ import { Clock, Menu, X } from 'lucide-react'
 import Button from '../ui/Button'
 import { NAV_LINKS } from '../../lib/site'
 import { goto, scrollToId } from '../../lib/scroll'
+import logo from '../../assets/img/logo.png'
 
 function Wordmark() {
   return (
     <a
       href="#top"
       onClick={goto('top')}
-      className="flex shrink-0 items-baseline gap-2 font-display text-[26px] tracking-[0.02em] text-high"
+      aria-label="JD's Muscle Flex Gym — home"
+      className="flex shrink-0 items-center gap-2.5 text-high"
     >
-      <span>
+      <img src={logo} alt="JD's Muscle Flex Gym" className="h-11 w-11 rounded-md object-cover" />
+      <span className="font-display text-[22px] leading-none tracking-[0.02em] min-[420px]:text-[26px]">
         <span className="text-accent">JD&apos;S</span> MUSCLE FLEX
       </span>
     </a>
