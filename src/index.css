@@ -1,0 +1,217 @@
+@import './fonts.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   JD's Muscle Flex Gym — design tokens
+   Base palette + semantic aliases, type scale, spacing, radius, shadow, motion.
+   These are the single source of truth; tailwind.config.js maps to them.
+   ========================================================================== */
+:root {
+  /* ---- Base palette ---- */
+  --black-0: #0a0a0b;
+  --black-1: #141416;
+  --black-2: #1e1e22;
+  --black-3: #2a2a2f;
+  --white-1: #f5f5f4;
+  --gray-1: #a1a1a6;
+  --gray-2: #6b6b70;
+  --red-1: #e11414;
+  --red-2: #ff2d2d;
+  --red-3: #a00e0e;
+  --red-wash: #250809;
+  --green-1: #22c55e;
+
+  /* ---- Backgrounds ---- */
+  --bg-base: var(--black-0);
+  --bg-surface: var(--black-1);
+  --bg-elevated: var(--black-2);
+  --bg-sunken: #050506;
+
+  /* ---- Borders ---- */
+  --border-default: var(--black-3);
+  --border-subtle: #1a1a1d;
+  --border-strong: #3a3a41;
+  --border-accent: var(--red-1);
+
+  /* ---- Text ---- */
+  --text-high: var(--white-1);
+  --text-mid: var(--gray-1);
+  --text-low: var(--gray-2);
+  --text-on-accent: var(--white-1);
+  --text-link: var(--red-2);
+
+  /* ---- Brand / accent ---- */
+  --accent: var(--red-1);
+  --accent-hover: var(--red-2);
+  --accent-pressed: var(--red-3);
+  --accent-wash: var(--red-wash);
+  --accent-on: var(--white-1);
+
+  /* ---- Status ---- */
+  --status-open: var(--green-1);
+  --status-open-wash: #10241a;
+  --status-closed: var(--gray-2);
+  --status-closed-wash: #1a1a1b;
+
+  /* ---- Focus / selection ---- */
+  --focus-ring: var(--red-2);
+  --selection-bg: var(--accent-wash);
+
+  /* ---- Font families ---- */
+  --font-display: 'Anton', sans-serif;
+  --font-head: 'Bebas Neue', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+  --font-stat: 'Teko', sans-serif;
+
+  /* ---- Tracking ---- */
+  --tracking-display: 0.01em;
+  --tracking-head: 0.04em;
+  --tracking-body: 0;
+  --tracking-stat: 0.01em;
+
+  /* ---- Type scale ---- */
+  --text-display-xl: 96px;
+  --text-display-lg: 72px;
+  --text-display-md: 56px;
+  --text-head-xl: 40px;
+  --text-head-lg: 32px;
+  --text-head-md: 24px;
+  --text-head-sm: 18px;
+  --text-body-lg: 20px;
+  --text-body-md: 16px;
+  --text-body-sm: 14px;
+  --text-body-xs: 12px;
+  --text-stat-xl: 88px;
+  --text-stat-lg: 56px;
+  --text-stat-md: 36px;
+  --text-stat-sm: 24px;
+
+  /* ---- Line heights ---- */
+  --leading-display: 0.95;
+  --leading-head: 1;
+  --leading-body: 1.5;
+  --leading-stat: 0.9;
+
+  /* ---- Spacing (4px base) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* ---- Radius ---- */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-pill: 999px;
+
+  /* ---- Shadows ---- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+  --shadow-accent-glow: 0 0 0 3px var(--accent-wash), 0 4px 16px rgba(225, 20, 20, 0.35);
+  --shadow-focus-ring: 0 0 0 3px rgba(255, 45, 45, 0.35);
+
+  /* ---- Motion ---- */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 320ms;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background: var(--bg-base);
+    color: var(--text-high);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--selection-bg);
+  }
+  img {
+    display: block;
+    max-width: 100%;
+  }
+  /* Keyboard focus only — mouse clicks stay clean */
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus-ring);
+    border-radius: var(--radius-sm);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Shared layout helpers
+   ========================================================================== */
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: var(--tw-wrap, 1200px);
+    margin-inline: auto;
+    padding-inline: var(--space-6);
+  }
+  @media (max-width: 560px) {
+    .wrap {
+      padding-inline: var(--space-5);
+    }
+  }
+  .eyebrow {
+    font-family: var(--font-head);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-hover);
+    font-size: var(--text-body-sm);
+  }
+  .section-title {
+    font-family: var(--font-head);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-head);
+    font-size: clamp(32px, 5vw, var(--text-head-xl));
+    line-height: var(--leading-head);
+    margin: var(--space-3) 0 var(--space-4);
+    color: var(--text-high);
+  }
+  .lede {
+    font-size: var(--text-body-lg);
+    line-height: var(--leading-body);
+    color: var(--text-mid);
+    max-width: 56ch;
+    margin: 0;
+  }
+}
