@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Local env / editor
+*.local
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Design-import working files (not part of the app)
+_extracted/
+_imgcand/
+app_source.jsx
+design_page.html
+JD's Muscle Flex Gym - Landing Page (standalone).html
