@@ -28,15 +28,17 @@ export default function TestimonialCard({ quote, author, rating = 5, featured = 
       ].join(' ')}
       style={featured ? { background: 'linear-gradient(180deg, var(--accent-wash), var(--bg-surface) 60%)' } : undefined}
     >
-      {/* oversized decorative quote mark */}
+      {/* oversized decorative quote mark, tucked bottom-right behind content
+          so it never collides with the Google logo in the header */}
       <Quote
-        size={featured ? 56 : 40}
-        className="absolute right-5 top-5 text-accent/15 transition-colors group-hover:text-accent/25"
+        size={featured ? 72 : 52}
+        className="pointer-events-none absolute bottom-3 right-3 z-0 text-accent/10 transition-colors group-hover:text-accent/20"
         fill="currentColor"
         strokeWidth={0}
+        aria-hidden="true"
       />
 
-      <div className="flex items-center justify-between">
+      <div className="relative z-10 flex items-center justify-between">
         <Stars rating={rating} />
         <GoogleG size={featured ? 22 : 18} />
       </div>
@@ -51,7 +53,7 @@ export default function TestimonialCard({ quote, author, rating = 5, featured = 
         {quote}
       </blockquote>
 
-      <figcaption className="mt-2 flex items-center gap-3">
+      <figcaption className="relative z-10 mt-2 flex items-center gap-3">
         <Avatar name={author} size={featured ? 46 : 40} />
         <div className="leading-tight">
           <div className="flex items-center gap-1.5 text-body-sm font-semibold text-high">
