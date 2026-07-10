@@ -112,7 +112,7 @@ export default function Nav() {
             style={{ background: 'rgba(10,10,11,0.98)', borderBottom: '1px solid var(--border-subtle)' }}
           >
             <div className="wrap flex flex-col gap-1 py-4">
-              {NAV_LINKS.map((l) => (
+              {[...NAV_LINKS, { id: 'hours', label: 'Hours' }].map((l) => (
                 <button
                   key={l.id}
                   onClick={jump(l.id)}
