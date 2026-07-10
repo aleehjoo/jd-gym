@@ -215,3 +215,19 @@
     margin: 0;
   }
 }
+
+/* Gentle status pulse — a calm breathing halo, not the hard, fast Tailwind ping. */
+@keyframes soft-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  70%,
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+.animate-soft-ping {
+  animation: soft-ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}

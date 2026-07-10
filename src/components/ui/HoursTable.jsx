@@ -18,7 +18,7 @@ export default function HoursTable({ hours = HOURS }) {
         <div className="flex items-center gap-2.5">
           <span className="relative flex h-2.5 w-2.5">
             {status.isOpen && (
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-status-open opacity-70" />
+              <span className="animate-soft-ping absolute inline-flex h-full w-full rounded-full bg-status-open" />
             )}
             <span
               className="relative inline-flex h-2.5 w-2.5 rounded-full"
