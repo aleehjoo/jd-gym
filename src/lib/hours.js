@@ -49,31 +49,45 @@ function fmt(minutes) {
   return m ? `${h}:${String(m).padStart(2, '0')} ${mer}` : `${h} ${mer}`
 }
 
+const DAY_ORDER = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+
 /**
  * Live open/closed status for the gym, plus the current weekday so callers can
- * highlight the right row. Recompute on an interval to keep it fresh.
+ * highlight the right row. When closed, rolls forward to the next opening —
+ * later today, tomorrow, or a named weekday. Recompute on an interval.
  */
 export function getGymStatus(hours = HOURS) {
   const { day, minutes } = nowInManila()
-  const todayRow = hours.find((h) => h.day === day)
-  const range = todayRow ? parseRange(todayRow.hours) : null
+  const rangeFor = (name) => {
+    const row = hours.find((h) => h.day === name)
+    return row ? parseRange(row.hours) : null
+  }
 
-  let isOpen = false
-  let detail = 'Closed today'
-
-  if (range) {
-    if (minutes < range.open) {
-      isOpen = false
-      detail = `Opens ${fmt(range.open)}`
-    } else if (minutes < range.close) {
-      isOpen = true
-      const soon = range.close - minutes <= 60
-      detail = soon ? `Closing at ${fmt(range.close)}` : `Open until ${fmt(range.close)}`
-    } else {
-      isOpen = false
-      detail = 'Closed for the day'
+  // open right now?
+  const today = rangeFor(day)
+  if (today && minutes >= today.open && minutes < today.close) {
+    const soon = today.close - minutes <= 60
+    return {
+      today: day,
+      isOpen: true,
+      detail: soon ? `Closing at ${fmt(today.close)}` : `Open until ${fmt(today.close)}`,
     }
   }
 
-  return { today: day, isOpen, detail }
+  // closed — find the next time the doors open, scanning today then ahead
+  const todayIdx = DAY_ORDER.indexOf(day)
+  for (let offset = 0; offset < 8; offset++) {
+    const name = DAY_ORDER[(todayIdx + offset) % 7]
+    const range = rangeFor(name)
+    if (!range) continue
+    if (offset === 0) {
+      // only counts if we haven't passed today's opening yet
+      if (minutes < range.open) return { today: day, isOpen: false, detail: `Opens ${fmt(range.open)}` }
+      continue
+    }
+    const when = offset === 1 ? 'tomorrow' : name
+    return { today: day, isOpen: false, detail: `Opens ${when} ${fmt(range.open)}` }
+  }
+
+  return { today: day, isOpen: false, detail: 'Closed' }
 }
